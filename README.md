@@ -2,7 +2,7 @@
 
 Modern, hafif ve tam kapsamlı bir Linux (Debian tabanlı) NVIDIA GPU izleme ve fan yönetim aracıdır. `nvidia-smi` ve `nvidia-settings` altyapısını kullanarak kendi özel masaüstü penceresinde çalışır.
 
-![GPU Manager Screenshot](./.github/screenshot.png) _(Örnek bir ekran görüntüsünü buraya ekleyebilirsiniz)_
+![GPU Manager Screenshot](./ss.png) _(Örnek bir ekran görüntüsünü buraya ekleyebilirsiniz)_
 
 ## ✨ Özellikler
 
