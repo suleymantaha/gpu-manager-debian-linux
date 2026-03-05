@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPU Yöneticisi — Linux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-icon">⚡</div>
+      <div>
+        <h1 class="header-title">GPU Yöneticisi</h1>
+        <p class="header-sub">Linux Grafik Kartı İzleme Sistemi</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill" id="connectionStatus">
+        <span class="pulse-dot"></span>
+        <span>Bağlı</span>
+      </div>
+      <div class="refresh-info">
+        <span class="mono">Güncelleme: <span id="updateRate">2s</span></span>
+      </div>
+      <button class="btn-icon" id="settingsBtn" title="Ayarlar">⚙</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Overview Cards -->
+    <section class="overview-grid" id="overviewGrid">
+      <div class="stat-card">
+        <div class="stat-icon gpu-icon">🖥</div>
+        <div class="stat-body">
+          <div class="stat-label">Toplam GPU</div>
+          <div class="stat-value" id="totalGPUs">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon temp-icon">🌡</div>
+        <div class="stat-body">
+          <div class="stat-label">Maks. Sıcaklık</div>
+          <div class="stat-value" id="maxTemp">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon power-icon">⚡</div>
+        <div class="stat-body">
+          <div class="stat-label">Toplam Güç</div>
+          <div class="stat-value" id="totalPower">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon mem-icon">💾</div>
+        <div class="stat-body">
+          <div class="stat-label">VRAM Kullanımı</div>
+          <div class="stat-value" id="totalVram">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GPU Cards -->
+    <section class="section-label">
+      <h2>GPU Detayları</h2>
+      <span class="badge" id="gpuCount">0 GPU</span>
+    </section>
+    <div class="gpu-grid" id="gpuGrid">
+      <div class="loading-card">
+        <div class="spinner"></div>
+        <p>GPU bilgileri yükleniyor…</p>
+      </div>
+    </div>
+
+    <!-- Process Table -->
+    <section class="section-label">
+      <h2>GPU Süreçleri</h2>
+      <button class="btn-sm" id="refreshProcs">Yenile</button>
+    </section>
+    <div class="table-card" id="processSection">
+      <table class="proc-table">
+        <thead>
+          <tr>
+            <th>GPU</th>
+            <th>PID</th>
+            <th>Süreç Adı</th>
+            <th>Kullanıcı</th>
+            <th>VRAM</th>
+            <th>İşlem</th>
+          </tr>
+        </thead>
+        <tbody id="procTbody">
+          <tr><td colspan="6" class="empty-row"><div class="spinner-sm"></div> Yükleniyor…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Performance History -->
+    <section class="section-label">
+      <h2>Performans Geçmişi</h2>
+      <select class="select-sm" id="historyGpuSelect">
+        <option value="0">GPU 0</option>
+      </select>
+    </section>
+    <div class="chart-card">
+      <canvas id="perfChart" height="120"></canvas>
+    </div>
+
+    <!-- Driver & System Info -->
+    <section class="section-label">
+      <h2>Sistem Bilgisi</h2>
+    </section>
+    <div class="info-grid" id="infoGrid">
+      <div class="info-card loading-card">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Kill Process Modal -->
+  <div class="modal-overlay" id="killModal">
+    <div class="modal">
+      <h3>⚠ Süreci Sonlandır</h3>
+      <p>PID <strong id="killPid"></strong> numaralı süreci sonlandırmak istediğinize emin misiniz?</p>
+      <div class="modal-actions">
+        <button class="btn-danger" id="confirmKill">Sonlandır</button>
+        <button class="btn-cancel" id="cancelKill">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+      <h3>⚙ Ayarlar</h3>
+      <label>Yenileme Hızı (saniye)</label>
+      <input type="range" min="1" max="10" value="2" id="refreshSlider" />
+      <span class="mono" id="refreshVal">2s</span>
+      <div class="modal-actions">
+        <button class="btn-primary" id="saveSettings">Kaydet</button>
+        <button class="btn-cancel" id="cancelSettings">İptal</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

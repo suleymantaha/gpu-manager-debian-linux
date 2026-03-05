@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=GPU Manager
+Comment=Nvidia GPU İzleme ve Fan Kontrol Aracı
+Exec=__EXEC_PATH__
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;HardwareSettings;
+Keywords=gpu;nvidia;fan;monitor;
