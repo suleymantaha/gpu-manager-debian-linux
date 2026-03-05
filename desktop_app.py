@@ -50,23 +50,29 @@ def main():
         )
         webview.start()
         # when window closes, code resumes here
-    except ImportError:
-        print("pywebview not installed. Falling back to Chrome App Mode.")
-        browser_process = open_with_chrome()
-        if browser_process:
-            browser_process.wait()
-        else:
-            print("Chrome not found. Opening default browser.")
-            subprocess.Popen(["xdg-open", APP_URL]).wait()
+        print("Desktop window closed. Terminating backend...")
+        server_process.terminate()
+        server_process.wait()
     except Exception as e:
-        print(f"Error starting pywebview: {e}. Falling back to Chrome.")
-        browser_process = open_with_chrome()
-        if browser_process:
-            browser_process.wait()
-
-    print("Desktop window closed. Terminating backend...")
-    server_process.terminate()
-    server_process.wait()
+        print(f"pywebview başlatılamadı ({e}). Tarayıcıda açılıyor...")
+        
+        # Tarayıcıda aç (Chrome/Firefox/xdg-open)
+        if subprocess.call(["which", "xdg-open"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0:
+            subprocess.Popen(["xdg-open", APP_URL])
+        else:
+            browser_process = open_with_chrome()
+            
+        print("\nUygulama tarayıcınızda açıldı.")
+        print("Arka plan servisi (Backend) çalışmaya devam ediyor.")
+        print("Durdurmak için terminalde Ctrl+C tuşlarına basınız.\n")
+        
+        # Backend'i açık tutmak için bekle
+        try:
+            server_process.wait()
+        except KeyboardInterrupt:
+            print("\nBackend durduruluyor...")
+            server_process.terminate()
+            server_process.wait()
 
 if __name__ == "__main__":
     main()
